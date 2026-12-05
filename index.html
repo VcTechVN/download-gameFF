@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF25 ARIS PRIVATE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* HEADER */
+header {
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    color: #ff7a18;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status {
+    font-size: 11px;
+    color: #ff7a18;
+    border: 1px solid #ff7a18;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.lang-btn {
+    background: #111;
+    color: #ff7a18;
+    border: 1px solid #ff7a18;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.lang-btn:hover {
+    background: #ff7a18;
+    color: #080808;
+    transform: translateY(-3px);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 100px 10px 90px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    font-weight: 900;
+    animation: fadeUp 1s ease both;
+}
+
+.hero h1 span {
+    color: #ff7a18;
+}
+
+.hero p {
+    color: #777;
+    margin-top: 18px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    animation: fadeUp 1.3s ease both;
+}
+
+/* DOWNLOAD BUTTON */
+.download-btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 17px 45px;
+    background: #111;
+    color: white;
+    border: 1px solid #ff7a18;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: .3s;
+    animation: pulse 2s infinite, fadeUp .8s ease both;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.download-btn:hover {
+    background: #ff7a18;
+    color: black;
+    transform: translateY(-5px);
+}
+
+/* VERIFY UID BUTTON */
+.verify-btn {
+    display: block;
+    width: fit-content;
+    margin: 18px auto 0;
+    padding: 13px 25px;
+    background: transparent;
+    color: #ff7a18;
+    border: 1px solid #ff7a18;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: .3s;
+    animation: fadeUp 1s ease both;
+}
+
+.verify-btn:hover {
+    background: #ff7a18;
+    color: black;
+    transform: translateY(-4px);
+}
+
+/* DOWNLOAD BOTTOM SHEET */
+.download-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .65);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+}
+
+.download-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.download-sheet {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 50vh;
+    min-height: 350px;
+    background: #111;
+    border-radius: 20px 20px 0 0;
+    border-top: 2px solid #ff7a18;
+    z-index: 9999;
+    transform: translateY(100%);
+    transition: transform .4s ease;
+    padding: 20px 20px 25px;
+    text-align: center;
+}
+
+.download-sheet.active {
+    transform: translateY(0);
+}
+
+.sheet-handle {
+    width: 45px;
+    height: 5px;
+    border-radius: 10px;
+    background: #555;
+    margin: 0 auto 20px;
+}
+
+.sheet-title {
+    color: white;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.sheet-title span {
+    color: #ff7a18;
+}
+
+.sheet-description {
+    color: #777;
+    font-size: 11px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.platform-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 450px;
+    margin: 22px auto 0;
+}
+
+.platform-btn {
+    min-height: 85px;
+    padding: 12px 8px;
+    background: #080808;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-family: inherit;
+
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.download-sheet.active .platform-btn {
+    animation: fadeUp .55s ease forwards;
+}
+
+.download-sheet.active .platform-btn:nth-child(1) {
+    animation-delay: .12s;
+}
+
+.download-sheet.active .platform-btn:nth-child(2) {
+    animation-delay: .22s;
+}
+
+.download-sheet.active .platform-btn:nth-child(3) {
+    animation-delay: .32s;
+}
+
+.download-sheet.active .platform-btn:nth-child(4) {
+    animation-delay: .42s;
+}
+
+.platform-btn:hover {
+    border-color: #ff7a18;
+    background: #1b130d;
+    color: #ff7a18;
+    transform: translateY(-4px);
+}
+
+.platform-icon {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.close-sheet {
+    margin-top: 17px;
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close-sheet:hover {
+    color: #ff7a18;
+}
+
+/* ANDROID 404 PAGE */
+.android-error {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #fff;
+    color: #111;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+}
+
+.android-error.active {
+    display: flex;
+    animation: fadeUp .5s ease both;
+}
+
+.error-number {
+    font-size: 100px;
+    font-weight: 900;
+    color: #111;
+    line-height: 1;
+}
+
+.error-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 25px;
+    color: #111;
+}
+
+.error-description {
+    font-size: 13px;
+    color: #777;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+.error-back {
+    margin-top: 30px;
+    padding: 12px 28px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.error-back:hover {
+    background: #ff7a18;
+    color: #080808;
+    transform: translateY(-4px);
+}
+
+/* AR BRAND LOGO */
+.brand-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+    animation: fadeUp 1.5s ease both;
+}
+
+.brand-logo {
+    font-size: 42px;
+    font-weight: 900;
+    color: #ff7a18;
+    letter-spacing: -5px;
+    text-shadow: 0 0 18px #ff7a1866;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 5px;
+    color: #ff7a18;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* DIVIDER */
+.divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff7a18,
+        transparent
+    );
+    margin: 20px 0 80px;
+}
+
+/* GUIDE */
+.guide-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.guide-title h2 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.guide-title span {
+    color: #ff7a18;
+}
+
+.guide-title p {
+    color: #666;
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* STEPS */
+.steps {
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.steps::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 25px;
+    height: calc(100% - 100px);
+    width: 2px;
+    background: #252525;
+}
+
+.step {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 65px;
+    position: relative;
+    opacity: .3;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.step.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NUMBER */
+.number {
+    min-width: 52px;
+    height: 52px;
+    border: 2px solid #ff7a18;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff7a18;
+    font-size: 19px;
+    font-weight: bold;
+    background: #080808;
+    z-index: 2;
+    transition: .5s;
+}
+
+.step.show .number {
+    background: #00d66b;
+    border-color: #00d66b;
+    color: black;
+    box-shadow: 0 0 20px #00d66b66;
+}
+
+/* STEP CONTENT */
+.step-content {
+    padding-top: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.step-content h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    transition: color .5s ease;
+}
+
+.step-content p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.9;
+}
+
+.step.show h3 {
+    color: #00d66b;
+}
+
+/* STEP BUTTON */
+.step-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 20px;
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+    border-radius: 4px;
+}
+
+.step-link:hover {
+    background: #ff7a18;
+    color: black;
+    border-color: #ff7a18;
+}
+
+/* WARNING */
+.warning {
+    margin-top: 18px;
+    padding: 15px;
+    background: #15110e;
+    border-left: 3px solid #ff7a18;
+    border-radius: 4px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.warning strong {
+    color: #ff7a18;
+}
+
+/* SUB CONTENT */
+.sub-content {
+    margin-top: 18px;
+    padding: 16px;
+    background: #111;
+    border: 1px solid #252525;
+    border-radius: 5px;
+}
+
+.sub-content p {
+    font-size: 12px;
+    line-height: 2;
+    color: #999;
+}
+
+.sub-content strong {
+    color: #ff7a18;
+}
+
+/* IOS GUIDE */
+.ios-section {
+    margin-top: 90px;
+}
+
+.ios-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.ios-heading h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.ios-heading h2 span {
+    color: #ff7a18;
+}
+
+.ios-heading p {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 13px;
+}
+
+/* IOS DIVIDER */
+.ios-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff7a18,
+        transparent
+    );
+    margin: 65px 0;
+}
+
+/* ABOUT PROJECT */
+.about-section {
+    margin: 80px 0 60px;
+    padding: 35px 25px;
+    background: #101010;
+    border: 1px solid #29201a;
+    border-top: 2px solid #ff7a18;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.about-label {
+    color: #ff7a18;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.about-title {
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.about-title span {
+    color: #ff7a18;
+}
+
+.about-text {
+    color: #999;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.about-team {
+    margin-top: 28px;
+    padding: 20px;
+    background: #080808;
+    border: 1px solid #252525;
+    border-radius: 6px;
+}
+
+.team-member {
+    margin: 15px 0;
+}
+
+.team-role {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.team-name {
+    color: #ff7a18;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.about-slogan {
+    margin-top: 25px;
+    color: #ff7a18;
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 50px 10px;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: #ff7a18;
+}
+
+/* SHARED SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        box-shadow: 0 0 20px #ff7a1844;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 80px;
+    }
+
+    .brand-logo {
+        font-size: 36px;
+    }
+
+    .brand-name {
+        font-size: 11px;
+    }
+
+    .guide-title h2 {
+        font-size: 23px;
+    }
+
+    .ios-heading h2 {
+        font-size: 22px;
+    }
+
+    .step-content h3 {
+        font-size: 16px;
+    }
+
+    .step {
+        gap: 18px;
+    }
+
+    .download-sheet {
+        height: 50vh;
+        min-height: 350px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .platform-options {
+        gap: 9px;
+    }
+
+    .platform-btn {
+        min-height: 78px;
+        font-size: 11px;
+    }
+
+    .about-section {
+        padding: 28px 17px;
+    }
+
+    .about-title {
+        font-size: 22px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .status {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .lang-btn {
+        padding: 6px 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<header>
+    <div class="logo">ARIS PRIVATE</div>
+
+    <div class="header-actions">
+        <div class="status">● ONLINE</div>
+        <button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">VI / EN</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <h1>
+        DOWNLOAD<br>
+        <span>THE GAME.</span>
+    </h1>
+
+    <p data-vi="FF25 ARIS PRIVATE EDITION"
+       data-en="FF25 ARIS PRIVATE EDITION">
+        FF25 ARIS PRIVATE EDITION
+    </p>
+
+    <button class="download-btn reveal" onclick="openDownload()"
+        data-vi="TẢI XUỐNG"
+        data-en="DOWNLOAD">
+        DOWNLOAD
+    </button>
+
+    <a class="verify-btn reveal"
+       href="https://chronoprojects.com/"
+       target="_blank"
+       rel="noopener"
+       data-vi="XÁC MINH UID CHRONO ↗"
+       data-en="VERIFY UID CHRONO ↗">
+        VERIFY UID CHRONO ↗
+    </a>
+
+    <div class="brand-info">
+        <div class="brand-logo">AR</div>
+
+        <div class="brand-name">
+            <span>ARIS PRIVATE</span>
+            <span>FF2025 BOOYAH</span>
+        </div>
+    </div>
+
+</section>
+
+<div class="divider reveal"></div>
+
+<!-- INSTALLATION GUIDE -->
+<section>
+
+    <div class="guide-title reveal">
+
+        <h2>
+            INSTALLATION <span>GUIDE</span>
+        </h2>
+
+        <p data-vi="LÀM THEO CÁC BƯỚC BÊN DƯỚI"
+           data-en="FOLLOW THE STEPS BELOW">
+            FOLLOW THE STEPS BELOW
+        </p>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="number">01</div>
+
+            <div class="step-content">
+                <h3>DOWNLOAD IPA FILE</h3>
+
+                <p data-vi="Tải file IPA FF25 ARIS PRIVATE về thiết bị của bạn."
+                   data-en="Download the FF25 ARIS PRIVATE IPA file to your device.">
+                    Download the FF25 ARIS PRIVATE IPA
+                    file to your device.
+                </p>
+
+                <a class="step-link"
+                   href="https://www.mediafire.com/file/36hkdgqxyqyb6v2/FF25+ARIS+PRIVATE.ipa/file?dkey=23pfswbyhau&r=1171"
+                   target="_blank">
+                    DOWNLOAD IPA ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">02</div>
+
+            <div class="step-content">
+                <h3>DOWNLOAD ESIGN</h3>
+
+                <p data-vi="Tải và chuẩn bị ESign để cài đặt file IPA."
+                   data-en="Download and prepare ESign to install the IPA file.">
+                    Download and prepare ESign
+                    to install the IPA file.
+                </p>
+
+                <a class="step-link"
+                   href="https://khoindvn.io.vn"
+                   target="_blank">
+                    DOWNLOAD ESIGN ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">03</div>
+
+            <div class="step-content">
+                <h3>SIGN IPA PRIVATE ARIS</h3>
+
+                <p data-vi="Mở ESign, nhập file IPA đã tải xuống và ký ứng dụng bằng chứng chỉ của bạn."
+                   data-en="Open ESign, import the downloaded IPA file and sign the application using your certificate.">
+                    Open ESign, import the downloaded
+                    IPA file and sign the application
+                    using your certificate.
+                </p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">04</div>
+
+            <div class="step-content">
+                <h3>DONE!</h3>
+
+                <p data-vi="Quá trình cài đặt đã hoàn tất. Chúc bạn trải nghiệm FF25 ARIS PRIVATE vui vẻ."
+                   data-en="Your installation process is complete. Enjoy FF25 ARIS PRIVATE.">
+                    Your installation process is complete.
+                    Enjoy FF25 ARIS PRIVATE.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="ios-divider reveal"></div>
+
+<!-- IOS TUTORIAL -->
+<section class="ios-section">
+
+    <div class="ios-heading reveal">
+        <h2>IOS <span>INSTALLATION</span></h2>
+
+        <p data-vi="HƯỚNG DẪN CÀI ĐẶT CHI TIẾT"
+           data-en="DETAILED INSTALLATION TUTORIAL">
+            DETAILED INSTALLATION TUTORIAL
+        </p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="number">01</div>
+
+            <div class="step-content">
+                <h3>DOWNLOAD ESIGN FREE</h3>
+
+                <p data-vi="Truy cập website bên dưới để tải ESign miễn phí về iPhone."
+                   data-en="Visit the website below to download ESign for free on your iPhone.">
+                    Truy cập website bên dưới để tải
+                    ESign miễn phí về iPhone.
+                </p>
+
+                <a class="step-link"
+                   href="https://khoindvn.io.vn"
+                   target="_blank">
+                    ACCESS KHOINDVN ↗
+                </a>
+
+                <div class="warning">
+                    <strong>⚠ <span data-vi="LƯU Ý:" data-en="NOTE:">LƯU Ý:</span></strong><br>
+
+                    <span data-vi="ESign Free có một số phiên bản không tương thích với iOS hiện tại. Hãy thử các phiên bản ESign khác nhau trên website nếu phiên bản đầu tiên không hoạt động."
+                          data-en="Some ESign Free versions may not be compatible with your current iOS version. Try another version on the website if the first one does not work.">
+                        ESign Free có một số phiên bản
+                        không tương thích với iOS hiện tại.
+                        Hãy thử các phiên bản ESign khác nhau
+                        trên website nếu phiên bản đầu tiên
+                        không hoạt động.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">02</div>
+
+            <div class="step-content">
+                <h3>TRUST ESIGN CERTIFICATE</h3>
+
+                <p data-vi="Sau khi tải ESign và cài đặt ứng dụng, thực hiện các bước sau:"
+                   data-en="After downloading and installing ESign, follow these steps:">
+                    Sau khi tải ESign và cài đặt ứng dụng,
+                    thực hiện các bước sau:
+                </p>
+
+                <div class="sub-content">
+                    <p>
+                        <strong>01.</strong>
+                        <span data-vi="Vào Cài đặt trên iPhone."
+                              data-en="Open Settings on your iPhone.">
+                            Vào Cài đặt trên iPhone.
+                        </span>
+                        <br><br>
+
+                        <strong>02.</strong>
+                        <span data-vi="Chọn Cài đặt chung."
+                              data-en="Select General.">
+                            Chọn Cài đặt chung.
+                        </span>
+                        <br><br>
+
+                        <strong>03.</strong>
+                        <span data-vi="Chọn Quản lý VPN & Thiết bị."
+                              data-en="Select VPN & Device Management.">
+                            Chọn Quản lý VPN & Thiết bị.
+                        </span>
+                        <br><br>
+
+                        <strong>04.</strong>
+                        <span data-vi="Tìm chứng chỉ của ESign trong danh sách và nhấn vào."
+                              data-en="Find the ESign certificate in the list and tap it.">
+                            Tìm chứng chỉ của ESign trong danh sách và nhấn vào.
+                        </span>
+                        <br><br>
+
+                        <strong>05.</strong>
+                        <span data-vi="Chọn Tin cậy (Trust) nếu iOS hiển thị tùy chọn này."
+                              data-en="Select Trust if iOS displays this option.">
+                            Chọn Tin cậy (Trust) nếu iOS hiển thị tùy chọn này.
+                        </span>
+                        <br><br>
+
+                        <strong>06.</strong>
+                        <span data-vi="Xác nhận theo hướng dẫn trên màn hình."
+                              data-en="Confirm according to the on-screen instructions.">
+                            Xác nhận theo hướng dẫn trên màn hình.
+                        </span>
+                    </p>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠ <span data-vi="LƯU Ý:" data-en="NOTE:">LƯU Ý:</span></strong><br>
+
+                    <span data-vi="Chỉ tin cậy chứng chỉ từ nhà cung cấp mà bạn đã xác minh. Nếu sử dụng ESign trả phí đã tích hợp chứng chỉ riêng, bỏ qua bước này và làm theo hướng dẫn của nhà cung cấp."
+                          data-en="Only trust certificates from providers you have verified. If you use a paid ESign version with an integrated certificate, skip this step and follow the provider's instructions.">
+                        Chỉ tin cậy chứng chỉ từ nhà cung cấp
+                        mà bạn đã xác minh. Nếu sử dụng ESign
+                        trả phí đã tích hợp chứng chỉ riêng,
+                        bỏ qua bước này và làm theo hướng dẫn
+                        của nhà cung cấp.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">03</div>
+
+            <div class="step-content">
+                <h3>IMPORT & SIGN IPA</h3>
+
+                <p data-vi="Sau khi chuẩn bị ESign, tiến hành tải và ký file IPA FF2025 ARIS PRIVATE."
+                   data-en="After preparing ESign, download and sign the FF2025 ARIS PRIVATE IPA file.">
+                    Sau khi chuẩn bị ESign, tiến hành
+                    tải và ký file IPA FF2025 ARIS PRIVATE.
+                </p>
+
+                <div class="sub-content">
+                    <p>
+                        <strong data-vi="BƯỚC 1:" data-en="STEP 1:">BƯỚC 1:</strong><br>
+                        <span data-vi="Nhấn DOWNLOAD ở đầu trang để tải file IPA về iPhone."
+                              data-en="Tap DOWNLOAD at the top of the page to download the IPA file to your iPhone.">
+                            Nhấn DOWNLOAD ở đầu trang để tải
+                            file IPA về iPhone.
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 2:" data-en="STEP 2:">BƯỚC 2:</strong><br>
+                        <span data-vi="Mở ứng dụng Tệp (Files), tìm file vừa tải và giải nén nếu file ở dạng ZIP."
+                              data-en="Open Files, find the downloaded file and extract it if it is in ZIP format.">
+                            Mở ứng dụng Tệp (Files), tìm file
+                            vừa tải và giải nén nếu file
+                            ở dạng ZIP.
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 3:" data-en="STEP 3:">BƯỚC 3:</strong><br>
+                        <span data-vi="Mở ESign và nhấn dấu ba chấm ở góc ứng dụng."
+                              data-en="Open ESign and tap the three-dot menu.">
+                            Mở ESign và nhấn dấu ba chấm
+                            ở góc ứng dụng.
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 4:" data-en="STEP 4:">BƯỚC 4:</strong><br>
+                        <span data-vi="Chọn Nhập (Import), sau đó chọn file IPA đã giải nén."
+                              data-en="Select Import, then choose the extracted IPA file.">
+                            Chọn Nhập (Import), sau đó chọn
+                            file IPA đã giải nén.
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 5:" data-en="STEP 5:">BƯỚC 5:</strong><br>
+                        <span data-vi="Chọn file vừa nhập trong ESign."
+                              data-en="Select the imported file in ESign.">
+                            Chọn file vừa nhập trong ESign.
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 6:" data-en="STEP 6:">BƯỚC 6:</strong><br>
+                        <span data-vi="Mở Payload → chọn file có đuôi .app."
+                              data-en="Open Payload → select the .app file.">
+                            Mở Payload → chọn file có đuôi .app.
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 7:" data-en="STEP 7:">BƯỚC 7:</strong><br>
+                        <span data-vi="Chọn Ký (Sign)."
+                              data-en="Select Sign.">
+                            Chọn Ký (Sign).
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="BƯỚC 8:" data-en="STEP 8:">BƯỚC 8:</strong><br>
+                        <span data-vi="Vào mục Chữ ký (Signature), chọn chứng chỉ phù hợp và tiến hành cài đặt (Install)."
+                              data-en="Open Signature, select the appropriate certificate and install the application.">
+                            Vào mục Chữ ký (Signature),
+                            chọn chứng chỉ phù hợp và
+                            tiến hành cài đặt (Install).
+                        </span>
+                        <br><br>
+
+                        <strong data-vi="HOÀN TẤT:" data-en="FINISH:">HOÀN TẤT:</strong><br>
+                        <span data-vi="Chờ ứng dụng cài đặt hoàn thành."
+                              data-en="Wait for the installation to finish.">
+                            Chờ ứng dụng cài đặt hoàn thành.
+                        </span>
+                    </p>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠ <span data-vi="QUAN TRỌNG:" data-en="IMPORTANT:">QUAN TRỌNG:</span></strong><br>
+
+                    <span data-vi="Không chọn file ZIP để nhập vào ESign. Hãy giải nén trước rồi chọn đúng file IPA."
+                          data-en="Do not import the ZIP file into ESign. Extract it first, then select the correct IPA file.">
+                        Không chọn file ZIP để nhập vào ESign.
+                        Hãy giải nén trước rồi chọn đúng
+                        file IPA.
+                    </span>
+
+                    <br><br>
+
+                    <span data-vi="Hãy chừa ít nhất"
+                          data-en="Make sure you have at least">
+                        Hãy chừa ít nhất
+                    </span>
+
+                    <strong>5GB</strong>
+
+                    <span data-vi="dung lượng trống trên iPhone để tải xuống, giải nén và cài đặt."
+                          data-en="of free storage on your iPhone for downloading, extracting and installing.">
+                        dung lượng trống trên iPhone
+                        để tải xuống, giải nén và cài đặt.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">04</div>
+
+            <div class="step-content">
+                <h3>LOGIN & ENTER THE GAME</h3>
+
+                <p data-vi="Sau khi cài đặt FF2025 ARIS PRIVATE, mở game và thực hiện:"
+                   data-en="After installing FF2025 ARIS PRIVATE, open the game and follow these steps:">
+                    Sau khi cài đặt FF2025 ARIS PRIVATE,
+                    mở game và thực hiện:
+                </p>
+
+                <div class="sub-content">
+                    <p>
+                        <strong>01.</strong>
+                        <span data-vi="Mở FF2025."
+                              data-en="Open FF2025.">Mở FF2025.</span>
+                        <br><br>
+
+                        <strong>02.</strong>
+                        <span data-vi="Chọn đăng nhập bằng Facebook."
+                              data-en="Choose Facebook login.">Chọn đăng nhập bằng Facebook.</span>
+                        <br><br>
+
+                        <strong>03.</strong>
+                        <span data-vi="Liên kết tài khoản Discord nếu được yêu cầu."
+                              data-en="Link your Discord account if requested.">Liên kết tài khoản Discord nếu được yêu cầu.</span>
+                        <br><br>
+
+                        <strong>04.</strong>
+                        <span data-vi="Vào game."
+                              data-en="Enter the game.">Vào game.</span>
+                        <br><br>
+
+                        <strong>05.</strong>
+                        <span data-vi="Kiểm tra hộp thư để nhận phần thưởng nếu có."
+                              data-en="Check your mailbox for rewards if available.">Kiểm tra hộp thư để nhận phần thưởng nếu có.</span>
+                        <br><br>
+
+                        <strong>06.</strong>
+                        <span data-vi="Trải nghiệm game và mua vật phẩm theo ý thích."
+                              data-en="Enjoy the game and purchase items as you like.">Trải nghiệm game và mua vật phẩm theo ý thích.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">05</div>
+
+            <div class="step-content">
+                <h3>DONE! ENJOY FF2025</h3>
+
+                <p data-vi="Hoàn tất tất cả các bước cài đặt! Chúc mọi người có những trải nghiệm tuyệt vời cùng FF2025 ARIS. BOOYAH! 🔥"
+                   data-en="All installation steps are complete! We hope you have an amazing experience with FF2025 ARIS. BOOYAH! 🔥">
+                    Hoàn tất tất cả các bước cài đặt!
+                    <br><br>
+                    Chúc mọi người có những trải nghiệm
+                    tuyệt vời cùng FF2025 ARIS.
+                    <br><br>
+                    BOOYAH! 🔥
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="ios-divider reveal"></div>
+
+<!-- ESIGN CERTIFICATE -->
+<section class="guide-title reveal">
+
+    <h2>
+        ESIGN <span>CERTIFICATE</span>
+    </h2>
+
+    <p data-vi="CẦN CHỨNG CHỈ KÝ ỨNG DỤNG?"
+       data-en="NEED A SIGNING CERTIFICATE?">
+        NEED A SIGNING CERTIFICATE?
+    </p>
+
+    <a class="step-link"
+       href="https://muacert.com"
+       target="_blank">
+        PURCHASE ESIGN CERT ↗
+    </a>
+
+    <div class="warning">
+        <strong>NOTE:</strong><br>
+
+        <span data-vi="Nếu bạn đã có chứng chỉ ESign phù hợp, có thể sử dụng chứng chỉ hiện tại để ký IPA. Nếu mua ESign, hãy làm theo hướng dẫn kích hoạt của nhà cung cấp."
+              data-en="If you already have a compatible ESign certificate, you can use it to sign the IPA. If you purchase ESign, follow the provider's activation instructions.">
+            Nếu bạn đã có chứng chỉ ESign phù hợp,
+            có thể sử dụng chứng chỉ hiện tại để ký IPA.
+            Nếu mua ESign, hãy làm theo hướng dẫn
+            kích hoạt của nhà cung cấp.
+        </span>
+    </div>
+</section>
+
+<!-- ABOUT PROJECT -->
+<div class="ios-divider reveal"></div>
+
+<section class="about-section reveal">
+
+    <div class="about-label">WHO WE ARE</div>
+
+    <h2 class="about-title">
+        ABOUT <span>ARIS PROJECT</span>
+    </h2>
+
+    <p class="about-text"
+       data-vi="Chúng tôi tạo ra FF2025 ARIS MOD với mục đích mang lại trải nghiệm chơi game mới mẻ, thú vị và sự thích thú cho mọi người trên toàn quốc."
+       data-en="We created FF2025 ARIS MOD to bring a fresh and exciting gaming experience to players across the country.">
+        Chúng tôi tạo ra FF2025 ARIS MOD với mục đích
+        mang lại trải nghiệm chơi game mới mẻ, thú vị
+        và sự thích thú cho mọi người trên toàn quốc.
+    </p>
+
+    <p class="about-text"
+       data-vi="Đứng phía sau dự án là cả một đội ngũ lập trình viên. Mỗi thành viên đều đóng góp công sức để xây dựng và phát triển FF2025 ARIS."
+       data-en="Behind this project is a dedicated team of developers. Every member contributes to building and developing FF2025 ARIS.">
+        Đứng phía sau dự án là cả một đội ngũ lập trình viên.
+        Mỗi thành viên đều đóng góp công sức để xây dựng
+        và phát triển FF2025 ARIS.
+    </p>
+
+    <div class="about-team">
+
+        <div class="team-member">
+            <div class="team-role">WEBSITE DEVELOPER</div>
+            <div class="team-name">TRONGHIEU</div>
+            <div class="team-role">RESELLER ARIS</div>
+        </div>
+
+        <div class="team-member">
+            <div class="team-role">PROJECT FOUNDER</div>
+            <div class="team-name">ARIS</div>
+            <div class="team-role">FOUNDER</div>
+        </div>
+
+        <div class="team-member">
+            <div class="team-role">DEVELOPMENT TEAM</div>
+            <div class="team-name">ARIS DEV TEAM</div>
+            <div class="team-role">DEVELOPERS</div>
+        </div>
+
+    </div>
+
+    <p class="about-slogan">
+        FF2025 ARIS — BUILT BY PASSION.<br>
+        DEVELOPED BY A TEAM.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="reveal">
+
+    FF25 <span>ARIS PRIVATE</span> © 2026
+
+    <br><br>
+
+    ALL RIGHTS RESERVED.
+
+    <br><br>
+
+    <span>BOOYAH!</span>
+
+</footer>
+
+</div>
+
+<!-- DOWNLOAD BOTTOM SHEET -->
+<div class="download-overlay"
+     id="downloadOverlay"
+     onclick="closeDownload()"></div>
+
+<div class="download-sheet" id="downloadSheet">
+
+    <div class="sheet-handle"></div>
+
+    <h2 class="sheet-title">
+        SELECT <span>PLATFORM</span>
+    </h2>
+
+    <p class="sheet-description"
+       data-vi="CHỌN THIẾT BỊ CỦA BẠN ĐỂ TIẾP TỤC"
+       data-en="CHOOSE YOUR DEVICE TO CONTINUE">
+        CHOOSE YOUR DEVICE TO CONTINUE
+    </p>
+
+    <div class="platform-options">
+
+        <button class="platform-btn" onclick="downloadIOS()">
+            <span class="platform-icon"></span>
+            IOS
+        </button>
+
+        <button class="platform-btn" onclick="openAndroid()">
+            <span class="platform-icon">🤖</span>
+            ANDROID
+        </button>
+
+        <button class="platform-btn" onclick="downloadChronoIOS()">
+            <span class="platform-icon"></span>
+            CHRONO / IOS
+        </button>
+
+        <button class="platform-btn" onclick="downloadChronoAndroid()">
+            <span class="platform-icon">🤖</span>
+            ANDROID / CHRONO
+        </button>
+
+    </div>
+
+    <button class="close-sheet"
+            onclick="closeDownload()"
+            data-vi="ĐÓNG ✕"
+            data-en="CLOSE ✕">
+        CLOSE ✕
+    </button>
+
+</div>
+
+<!-- ANDROID 404 PAGE -->
+<div class="android-error" id="androidError">
+
+    <div class="error-number">404</div>
+
+    <div class="error-title"
+         data-vi="HIỆN TẠI ANDROID CHƯA CÓ SERVER"
+         data-en="ANDROID SERVER IS CURRENTLY UNAVAILABLE">
+        HIỆN TẠI ANDROID CHƯA CÓ SERVER
+    </div>
+
+    <div class="error-description"
+         data-vi="Sẽ cập nhật sớm nhất."
+         data-en="An update will be available soon.">
+        Sẽ cập nhật sớm nhất.
+    </div>
+
+    <button class="error-back"
+            onclick="backHome()"
+            data-vi="QUAY LẠI"
+            data-en="GO BACK">
+        QUAY LẠI
+    </button>
+
+</div>
+
+<script>
+
+/* =========================
+   SCROLL ANIMATIONS
+========================= */
+
+const steps = document.querySelectorAll(".step");
+
+const stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+steps.forEach(step => {
+    stepObserver.observe(step);
+});
+
+
+/* =========================
+   SHARED REVEAL ANIMATION
+========================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* =========================
+   DOWNLOAD BOTTOM SHEET
+========================= */
+
+function openDownload() {
+    document.getElementById("downloadOverlay").classList.add("active");
+    document.getElementById("downloadSheet").classList.add("active");
+}
+
+function closeDownload() {
+    document.getElementById("downloadOverlay").classList.remove("active");
+    document.getElementById("downloadSheet").classList.remove("active");
+}
+
+
+/* IOS ARIS */
+
+function downloadIOS() {
+    window.location.href =
+        "https://www.mediafire.com/file/36hkdgqxyqyb6v2/FF25+ARIS+PRIVATE.ipa/file?dkey=23pfswbyhau&r=1171";
+}
+
+
+/* ANDROID ARIS */
+
+function openAndroid() {
+    closeDownload();
+    document.getElementById("androidError").classList.add("active");
+}
+
+
+/* CHRONO IOS */
+
+function downloadChronoIOS() {
+    window.location.href =
+        "https://www.mediafire.com/file/hwzemotsfw3e629/CHRONO_IOS_STABLE.ipa/file";
+}
+
+
+/* CHRONO ANDROID */
+
+function downloadChronoAndroid() {
+    window.location.href =
+        "https://www.mediafire.com/file/7uu33kmy5apwvxn/CHRONO_ANDROID_FIX_STABLE.apk/file";
+}
+
+
+/* BACK FROM 404 */
+
+function backHome() {
+    document.getElementById("androidError").classList.remove("active");
+}
+
+
+/* =========================
+   LANGUAGE SWITCH
+========================= */
+
+let currentLanguage = "en";
+
+function toggleLanguage() {
+
+    currentLanguage = currentLanguage === "en" ? "vi" : "en";
+
+    document.documentElement.lang = currentLanguage;
+
+    const translatedElements = document.querySelectorAll("[data-vi][data-en]");
+
+    translatedElements.forEach(element => {
+
+        const translation = element.getAttribute(
+            "data-" + currentLanguage
+        );
+
+        if (translation !== null) {
+            element.textContent = translation;
+        }
+
+    });
+
+    document.getElementById("languageBtn").textContent =
+        currentLanguage === "vi" ? "VI / EN" : "EN / VI";
+}
+
+
+/* ESC KEY TO CLOSE DOWNLOAD SHEET */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDownload();
+        backHome();
+    }
+});
+
+</script>
+
+</body>
+</html>
